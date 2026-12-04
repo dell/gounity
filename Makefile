@@ -24,3 +24,7 @@ go-unittest: go-build
 .PHONY: go-coverage
 go-coverage: go-build
 	go test -json -covermode=atomic -coverpkg=./... -coverprofile gounity_coverprofile.out ./... -run ^Test
+
+.PHONY: unit-test
+unit-test:
+	@bash -c 'eval "$$(cd ../.. && tools/get-project-ci-params.sh gounity)"; GITHUB_OUTPUT=/dev/null ../../.github/actions/go-code-tester/entrypoint.sh "$$CODE_COVERAGE_TARGET" "." "$$SKIP_LIST" "true" "$$SKIP_TEST" "$$RUN_TEST" "$$EXCLUDE_DIRECTORIES"'
